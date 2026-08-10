@@ -1,6 +1,8 @@
 from flask import Blueprint, render_template, request, redirect, url_for, flash, jsonify  # 🔹 Adicionado jsonify
 from utils.auth import login_required
 from utils.empresa import colecao_empresa  # 🔹 Adicionado
+from utils.logger import registrar_log  # 🔹 NOVO no topo do arquivo
+
 
 from services.estoque_service import (
     listar_produtos,
@@ -19,6 +21,7 @@ def estoque():
     if request.method == "POST":
         try:
             adicionar_produto(request.form)
+            registrar_log("criou_produto", "produtos", None, f"Nome: {request.form.get('nome')}, SKU: {request.form.get('sku')}")  # 🔹 ÚNICA LINHA ADICIONADA
             flash("✅ Produto adicionado com sucesso!", "success")
         except ValueError as e:
             flash(str(e), "danger")

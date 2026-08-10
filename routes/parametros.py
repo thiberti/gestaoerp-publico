@@ -115,3 +115,14 @@ def postit_add():
 def postit_delete(id):
     colecao_empresa("postits").document(id).delete()
     return jsonify({"ok": True})
+
+@parametros_bp.route("/logs")
+@login_required
+def visualizar_logs():  
+    logs = []
+    for l in colecao_empresa("logs").order_by("timestamp", direction="DESCENDING").limit(200).stream():
+        d = l.to_dict()
+        d["id"] = l.id
+        logs.append(d)
+    
+    return render_template("logs.html", logs=logs)

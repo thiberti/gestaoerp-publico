@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from utils.auth import login_required
+from utils.logger import registrar_log  # 🔹 NOVO
 
 from services.clientes_service import (
     listar_clientes,
@@ -19,6 +20,7 @@ def clientes():
 
     if request.method == "POST":
         adicionar_cliente(request.form)
+        registrar_log("criou_cliente", "clientes", None, f"Nome: {request.form.get('nome')}")  # 🔹 ÚNICA LINHA ADICIONADA
         return redirect(url_for("clientes.clientes"))
 
     clis = listar_clientes()

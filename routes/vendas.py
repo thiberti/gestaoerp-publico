@@ -5,6 +5,7 @@ import json
 from firebase import db
 from utils.auth import login_required
 from utils.empresa import colecao_empresa  # 🔹 NOVO
+from utils.logger import registrar_log  # 🔹 NOVO no topo do arquivo
 
 from services.vendas_service import (
     gerar_proximo_pedido,
@@ -22,6 +23,7 @@ def vendas():
     if request.method == "POST":
         try:
             criar_venda(request.form)
+            registrar_log("criou_venda", "vendas", None, f"Cliente: {request.form.get('cliente')}")  # 🔹 ÚNICA LINHA ADICIONADA
             flash("✅ Venda criada com sucesso!", "success")
         except Exception as e:
             flash(f"❌ Erro ao criar venda: {str(e)}", "danger")
